@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MisProfiler: Интеллектуальная система вовлечения пациентов</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+            --text-gray: #4b5563;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 1rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; text-align: center; color: var(--primary-dark); }
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--dark); }
+        p { margin-bottom: 1.5rem; color: var(--text-gray); font-size: 1.1rem; }
+
+        /* Layout Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: -5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 80%;
+            background: radial-gradient(circle at center, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .card-1 { top: 20%; right: 10%; animation-delay: 0s; }
+        .card-2 { bottom: 20%; right: 30%; animation-delay: 2s; }
+        .card-3 { top: 40%; right: 40%; animation-delay: 4s; opacity: 0.8; transform: scale(0.9); }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Logic Section */
+        .logic-section {
+            background-color: var(--white);
+        }
+
+        .flow-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 250px;
+            background: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s;
+            border: 1px solid #e5e7eb;
+        }
+
+        .flow-step:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .arrow {
+            font-size: 2rem;
+            color: var(--primary);
+            align-self: center;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .feature-card.security {
+            border-left-color: var(--accent);
+        }
+
+        /* Security Block */
+        .security-section {
+            background-color: #1f2937;
+            color: white;
+        }
+        
+        .security-section h2 {
+            color: white;
+        }
+        
+        .security-section p {
+            color: #d1d5db;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .sec-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .sec-item h3 {
+            color: var(--accent);
+        }
+
+        /* Footer / CTA */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .cta-section h2 {
+            color: white;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            background-color: var(--light);
+            color: var(--primary-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 2rem; }
+            .hero-visual { display: none; }
+            .hero-content { text-align: center; }
+            .flow-container { flex-direction: column; }
+            .arrow { transform: rotate(90deg); margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">HealthTech Инновация</span>
+                <h1>Превратите общение в мессенджерах в персонализированную заботу</h1>
+                <p><strong>MisProfiler</strong> — интеллектуальная система, которая анализирует поведение пациентов, строит их цифровые профили и автоматически подбирает релевантный медицинский контент. Увеличьте LTV и лояльность без увеличения штата.</p>
+                <a href="#contact" class="btn">Заказать демонстрацию</a>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <strong>📊 Анализ тональности</strong><br>
+                    <small>Пациент обеспокоен?</small>
+                </div>
+                <div class="floating-card card-2">
+                    <strong>🎯 Персонализация</strong><br>
+                    <small>Статья отправлена вовремя</small>
+                </div>
+                <div class="floating-card card-3">
+                    <strong>🛡️ Безопасность</strong><br>
+                    <small>Данные анонимизированы</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logic Section -->
+    <section class="logic-section">
+        <div class="container">
+            <h2>Как это работает?</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 40px auto;">
+                Система работает в фоновом режиме, превращая хаотичные сообщения в структурированные данные для роста вашего бизнеса.
+            </p>
+            
+            <div class="flow-container">
+                <!-- Step 1 -->
+                <div class="flow-step">
+                    <span class="step-icon">💬</span>
+                    <h3>1. Сбор данных</h3>
+                    <p>Система безопасно считывает переписку в корпоративных мессенджерах (Telegram, WhatsApp Business) с согласия пациента.</p>
+                </div>
+                
+                <div class="arrow">➜</div>
+
+                <!-- Step 2 -->
+                <div class="flow-step">
+                    <span class="step-icon">🧠</span>
+                    <h3>2. AI Анализ</h3>
+                    <p>NLP-движок определяет жалобы, эмоции, стадию лечения и интересы. Данные сопоставляются с медицинской базой знаний.</p>
+                </div>
+
+                <div class="arrow">➜</div>
+
+                <!-- Step 3 -->
+                <div class="flow-step">
+                    <span class="step-icon">👤</span>
+                    <h3>3. Профилирование</h3>
+                    <p>Создается динамический профиль пациента: "Хронический пациент", "Нуждается в поддержке", "Интересуется профилактикой".</p>
+                </div>
+
+                <div class="arrow">➜</div>
+
+                <!-- Step 4 -->
+                <div class="flow-step">
+                    <span class="step-icon">🚀</span>
+                    <h3>4. Действие</h3>
+                    <p>Автоматическая отправка полезной статьи, напоминания о приеме или алерт врачу о критической ситуации.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2>Ценность для вашей клиники</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📈 Рост LTV (Lifetime Value)</h3>
+                    <p>Персонализированные предложения возвращают пациентов на повторные приемы и чекапы именно тогда, когда это актуально.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>❤️ Лояльность и Доверие</h3>
+                    <p>Пациенты чувствуют заботу, получая релевантные советы, а не спам. Клиника становится партнером в здоровье, а не просто услугой.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Автоматизация рутины</h3>
+                    <p>Бот берет на себя 80% первичного информирования и поддержки, освобождая время администраторов и врачей для сложных задач.</p>
+                </div>
+                <div class="feature-card security">
+                    <h3>🎓 Обучение врачей</h3>
+                    <p>Аналитика показывает, какие вопросы пациенты задают чаще всего, помогая улучшать скрипты общения и сервис.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security & Ethics Section -->
+    <section class="security-section">
+        <div class="container">
+            <h2>Безопасность и Этичность</h2>
+            <p style="text-align: center; margin-bottom: 40px;">
+                Мы понимаем ответственность работы с медицинскими данными. Система построена с приоритетом на защиту прав пациентов.
+            </p>
+            <div class="security-grid">
+                <div class="sec-item">
+                    <h3>🔒 Двойное согласие</h3>
+                    <p>Обработка данных начинается только после явного подтверждения пациентом оферты и политики конфиденциальности.</p>
+                </div>
+                <div class="sec-item">
+                    <h3>🎭 Анонимизация</h3>
+                    <p>AI работает с обезличенными токенами. Прямая связь личности и диагноза защищена многоуровневым шифрованием.</p>
+                </div>
+                <div class="sec-item">
+                    <h3>⚖️ Соответствие 152-ФЗ</h3>
+                    <p>Архитектура системы полностью соответствует требованиям законодательства о персональных данных.</p>
+                </div>
+                <div class="sec-item">
+                    <h3>🛑 Градация доступа</h3>
+                    <p>Врачи видят только релевантную сводку, а не полную историю переписки, если это не требуется для лечения.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack & Costs Section -->
+    <section style="background: #f8fafc; padding: 80px 0;">
+        <div class="container">
+            <h2 style="color: var(--primary-dark);">Технологии и Оценка Бюджета</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px;">
+                <!-- Tech Stack Column -->
+                <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary);">🛠 Технологический стек</h3>
+                    <ul style="list-style: none; margin-top: 20px;">
+                        <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary);">✓</span>
+                            <strong>Backend:</strong> Python (FastAPI/Django), Go (высоконагруженные узлы)
+                        </li>
+                        <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary);">✓</span>
+                            <strong>AI/ML:</strong> PyTorch/TensorFlow, LLM (YandexGPT/GigaChat), NLP (Spacy)
+                        </li>
+                        <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary);">✓</span>
+                            <strong>Data:</strong> PostgreSQL (основная БД), ClickHouse (аналитика), Redis
+                        </li>
+                        <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary);">✓</span>
+                            <strong>Integrations:</strong> Telegram API, WhatsApp Business API, 1C:Медицина, МИС
+                        </li>
+                        <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: var(--secondary);">✓</span>
+                            <strong>Infra:</strong> Docker, Kubernetes, Yandex Cloud / VK Cloud (On-premise)
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Costs Column -->
+                <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 15px rgba(37,99,235,0.2);">
+                    <h3 style="color: white; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 15px;">💰 Оценка реализации</h3>
+                    
+                    <div style="margin-top: 25px;">
+                        <div style="margin-bottom: 25px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <span style="font-weight: 600; font-size: 1.1rem;">Этап 1: MVP</span>
+                                <span style="font-weight: 700; font-size: 1.3rem; color: var(--accent);">~1.5-2.5 млн ₽</span>
+                            </div>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; margin: 0;">Базовый парсинг, простые сценарии, ручная модерация, 1 мессенджер.</p>
+                        </div>
+
+                        <div style="margin-bottom: 25px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <span style="font-weight: 600; font-size: 1.1rem;">Этап 2: Интеграция</span>
+                                <span style="font-weight: 700; font-size: 1.3rem; color: var(--accent);">~3.0-4.5 млн ₽</span>
+                            </div>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; margin: 0;">Подключение к МИС, AI-движок, кабинет врача, аналитика.</p>
+                        </div>
+
+                        <div style="margin-bottom: 25px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <span style="font-weight: 600; font-size: 1.1rem;">Этап 3: Масштабирование</span>
+                                <span style="font-weight: 700; font-size: 1.3rem; color: var(--accent);">от 5.0 млн ₽</span>
+                            </div>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; margin: 0;">Предиктивная аналитика, мульти-канал, мобильное приложение.</p>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.2);">
+                            <p style="color: white; margin: 0; font-weight: 600;">🕒 Сроки: MVP — 2-3 мес., Полная версия — 6-9 мес.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Готовы трансформировать работу с пациентами?</h2>
+            <p>Запишитесь на презентацию прототипа MisProfiler. Мы покажем, как система интегрируется в ваши текущие процессы и какой экономический эффект принесет уже в первый квартал.</p>
+            <a href="#" class="btn btn-white">Связаться с нами</a>
+        </div>
+    </section>
+
+    <footer style="background: #111827; color: #6b7280; padding: 40px 0; text-align: center; font-size: 0.9rem;">
+        <div class="container">
+            <p>&copy; 2023 MisProfiler System. Все права защищены. Концепт системы интеллектуального профилирования пациентов.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
